@@ -1,0 +1,57 @@
+# ---------- Privacy first: bank data never leaves this machine ----------
+# Real statements and raw data are never committed.
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+# Any CSV/XLSX anywhere is ignored by default...
+*.csv
+*.xlsx
+*.xls
+# ...except synthetic/anonymised data and test fixtures, which are safe to share.
+!ml/data/synthetic/**/*.csv
+!ml/data/labelled/**/*.csv
+!backend/tests/fixtures/**/*.csv
+# Uploaded receipts / statements stored locally during development
+uploads/
+backend/uploads/
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+*.pem
+.claude/settings.local.json
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---------- ML artifacts (versioned separately; metrics go to /docs) ----------
+ml/models/*
+!ml/models/.gitkeep
+
+# ---------- Node / frontend ----------
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+
+# ---------- Deployment ----------
+.vercel/
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
